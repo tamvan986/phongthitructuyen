@@ -7,7 +7,7 @@ import { getDb, isDbConfigured } from "./db";
 import { teachers } from "./db/schema";
 import { newId, type ExamParts } from "./exam-types";
 
-const GEMINI_MODEL = "gemini-2.0-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 export interface GeminiImageInput {
